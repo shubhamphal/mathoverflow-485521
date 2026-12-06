@@ -1,0 +1,436 @@
+version: "v0.4"
+
+project:
+  name: mathoverflow-485521
+  description: >-
+    Lean 4 formalization answering MathOverflow question 485521 (posed by
+    Emily): determines the coend categorical trace Tr(C) and universal trace
+    map tr_C of the double simplex category Delta_2 (finite product grids
+    [n] x [m] with monotone maps) and its chain-augmented variant Delta_2'.
+    Both traces are canonically in bijection with isomorphism classes of pairs
+    (L, sigma) consisting of a finite nonempty lattice L of Dushnik-Miller
+    order dimension at most 2 and a lattice automorphism sigma in Aut(L), with
+    tr_C(f) given by the eventual image K_f and restricted bijection f|_{K_f}.
+    Proves Karoubi invariance of trace, the Banaschewski retraction equivalence
+    Kar(Delta_2) ~= FinLat_{dim <= 2}, closure of finite lattices of dimension
+    at most 2 under single-cover contraction (and the 6-vs-6 boundary/interior
+    dichotomy on the Boolean cube B_3), functorial comparisons with Delta,
+    Delta x Delta, and FinPos, Cayley universality on diamond lattices M_k,
+    the exact prime-power period spectrum sum_{p^a || k} (p^a - 1) <= min(n, m)
+    on [n] x [m], order duality with threshold |K_f| = 5, and a free
+    noncommutative monoid structure on Tr(Delta_2) under coalesced ordinal sum
+    with exact convolution recurrences and low-cardinality counts.
+  authors:
+    - Shubham Milind Phal
+    - Gemini (Google DeepMind)
+  license: Apache-2.0
+  responsible_maintainers:
+    - Shubham Milind Phal
+
+classification:
+  arxiv:
+    - math.CO
+    - math.CT
+  msc2020:
+    - "05A15"
+    - "06A06"
+    - "06A07"
+    - "06B05"
+    - "18A25"
+    - "18A32"
+
+sources:
+  - type: forum
+    title: "What is the trace of this \"double simplex\" category?"
+    authors:
+      - Emily
+    id: "https://mathoverflow.net/questions/485521"
+    location: "https://mathoverflow.net/questions/485521"
+    relationship: background
+    note: >-
+      MathOverflow question 485521 (asked January 7, 2025; edited January 7,
+      2025), asking for an explicit description of the coend trace and
+      universal trace map of the double simplex category Delta_2 of finite
+      product grids [n] x [m] and its chain-augmented variant Delta_2'.
+    author_endorsement: not-contacted
+  - type: original-proof
+    title: "The Categorical Trace of the Double Simplex Category"
+    authors:
+      - Shubham Milind Phal
+      - Gemini (Google DeepMind)
+    location: "paper/mathoverflow_485521.pdf"
+    relationship: other
+    note: >-
+      Companion exposition bundled at paper/mathoverflow_485521.tex and
+      paper/mathoverflow_485521.pdf with line-anchored correspondence to
+      Mathoverflow485521.lean.
+    license: Apache-2.0
+    author_endorsement: participated
+
+status:
+  scope: complete
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - Gemini
+      framework: Google DeepMind multi-agent proving harness
+      tool_setup: >-
+        Gemini multi-agent system performing proof construction, Lean 4
+        formalization against Mathlib, kernel and axiom verification,
+        comparator checking, and AMS paper preparation.
+
+fidelity:
+  divergences: ""
+
+review:
+  status: self-assessed
+  reviewers:
+    - Shubham Milind Phal
+  notes: >-
+    Verified with zero sorry declarations, strict Mathlib standard linter
+    cleanliness, standard Lean axioms only (propext, Classical.choice,
+    Quot.sound), and independent comparator verification of all 22 exported
+    theorems against Challenge.lean.
+
+alignment:
+  namespace: Mathoverflow485521
+  entrypoints:
+    - Mathoverflow485521.lean
+    - Challenge.lean
+    - Solution.lean
+  definitions:
+    - lean: Mathoverflow485521.SimplexGrid
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L204. The product poset [n] x [m] = Fin (n + 1) x Fin (m + 1) with the componentwise order."
+    - lean: Mathoverflow485521.SimplexCat
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L209. The simplex category SimplexCat, the full subcategory of Pos on [n] = Fin (n + 1)."
+    - lean: Mathoverflow485521.Delta2
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L223. The double simplex category Delta2, the full subcategory of Pos on [n] x [m]."
+    - lean: Mathoverflow485521.Delta2PrimeCarrier
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L237. Underlying finite poset of an object [n] or [n] x [m] in Delta2Prime."
+    - lean: Mathoverflow485521.Delta2Prime
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L257. The enlarged double simplex category Delta2Prime spanned by [n] and [n] x [m]."
+    - lean: Mathoverflow485521.FinPosCat
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L271. Small category FinPosCat of finite nonempty partially ordered sets on Fin (rank + 1)."
+    - lean: Mathoverflow485521.inclDelta2
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L289. The canonical full inclusion functor from Delta2 into Delta2Prime."
+    - lean: Mathoverflow485521.shapeToDims
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L296. Associated grid dimension (n, 0) or (n, m) of a Delta2Prime shape."
+    - lean: Mathoverflow485521.shapeToGrid
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L301. Canonical order-isomorphism embedding Delta2PrimeCarrier s onto SimplexGrid."
+    - lean: Mathoverflow485521.retractDelta2Prime
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L311. Quasi-inverse functor Delta2Prime -> Delta2 identifying [n] with [n] x [0]."
+    - lean: Mathoverflow485521.delta2EquivDelta2Prime
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L326. Canonical equivalence of categories between Delta2 and Delta2Prime."
+    - lean: Mathoverflow485521.simplexToDelta2Prime
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L355. The full inclusion functor from SimplexCat into Delta2Prime sending [n] to [n]."
+    - lean: Mathoverflow485521.simplexToDelta2
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L362. The full inclusion functor from SimplexCat into Delta2 sending [n] to [n] x [0]."
+    - lean: Mathoverflow485521.prodSimplexToDelta2
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L374. The non-full product functor from SimplexCat x SimplexCat to Delta2 sending ([n], [m]) to [n] x [m] and (f, g) to f x g."
+    - lean: Mathoverflow485521.CatCenter
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L383. The categorical center Z(C) = Nat(id_C, id_C) of a category C."
+    - lean: Mathoverflow485521.CatEndo
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L387. The disjoint union of endomorphism sets Hom_C(A, A) over all objects A of C."
+    - lean: Mathoverflow485521.TraceRel
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L392. Elementary cyclic relation g o f ~ f o g generating categorical trace equivalence."
+    - lean: Mathoverflow485521.CatTrace
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L400. The categorical trace Tr(C) of a category C, defined as the coend quotient of endomorphisms by TraceRel C."
+    - lean: Mathoverflow485521.traceMap
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L405. The canonical trace map tr_C from CatEndo C to CatTrace C."
+    - lean: Mathoverflow485521.traceFunctor
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L409. Induced map Tr(F) : Tr(C) -> Tr(D) of a functor F : C -> D on categorical traces."
+    - lean: Mathoverflow485521.TraceCowedge
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L421. A dinatural cowedge from the hom-bifunctor of C to a target type X."
+    - lean: Mathoverflow485521.catTraceCowedgeEquiv
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L430. Universal coend bijection between functions CatTrace C -> X and dinatural cowedges."
+    - lean: Mathoverflow485521.karoubiTraceForget
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L479. Forgetful trace map Tr(Karoubi C) -> Tr(C) sending (P, f) to the trace of f.f."
+    - lean: Mathoverflow485521.EventualCore
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L558. The eventual image K(f) of a monotone endomorphism f : P -> P, consisting of elements lying in the image of every iterate f^[k]."
+    - lean: Mathoverflow485521.eventualCoreMap
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L562. The restricted monotone endomorphism of f on its eventual image EventualCore f."
+    - lean: Mathoverflow485521.CoreAutEquiv
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L574. Equivariant order-isomorphism between the eventual images of f and g."
+    - lean: Mathoverflow485521.iterOrderHom
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L580. The k-th iterate of a monotone endomorphism f : P -> P as an OrderHom."
+    - lean: Mathoverflow485521.FinPosAut
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L807. A finite nonempty poset on Fin (rank + 1) equipped with an order-automorphism."
+    - lean: Mathoverflow485521.FinPosAutRel
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L816. Equivariant order-isomorphism between two finite nonempty poset automorphisms."
+    - lean: Mathoverflow485521.FinPosAutClass
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L822. The set of equivariant order-isomorphism classes of finite nonempty poset automorphisms."
+    - lean: Mathoverflow485521.simplexFixCard
+      source: "paper/mathoverflow_485521.pdf (Section 2)"
+      note: "Mathoverflow485521.lean:L1106. Cardinality |Fix(f)| of the fixed-point set of a monotone endomorphism f of [n]."
+    - lean: Mathoverflow485521.IsOrderDimLeTwo
+      source: "paper/mathoverflow_485521.pdf (Section 3)"
+      note: "Mathoverflow485521.lean:L1233. Dushnik-Miller order dimension at most 2: the partial order is the intersection of two linear orders on the same carrier."
+    - lean: Mathoverflow485521.latticeOfRetract
+      source: "paper/mathoverflow_485521.pdf (Section 3)"
+      note: "Mathoverflow485521.lean:L1269. Canonical lattice structure inherited by any monotone retract of a lattice."
+    - lean: Mathoverflow485521.banaschewskiRetraction
+      source: "paper/mathoverflow_485521.pdf (Section 3)"
+      note: "Mathoverflow485521.lean:L1365. Banaschewski monotone retraction r : P -> K for any order-embedding of a finite bounded lattice K into an arbitrary poset P."
+    - lean: Mathoverflow485521.PlanarLatticeAut
+      source: "paper/mathoverflow_485521.pdf (Section 3)"
+      note: "Mathoverflow485521.lean:L1409. A finite nonempty lattice of Dushnik-Miller order dimension at most 2 (on standard carrier Fin (rank + 1)) equipped with an order-automorphism."
+    - lean: Mathoverflow485521.PlanarLatticeAutRel
+      source: "paper/mathoverflow_485521.pdf (Section 3)"
+      note: "Mathoverflow485521.lean:L1422. Equivariant order-isomorphism between two finite dimension-at-most-2 lattice automorphisms."
+    - lean: Mathoverflow485521.PlanarLatticeAutClass
+      source: "paper/mathoverflow_485521.pdf (Section 3)"
+      note: "Mathoverflow485521.lean:L1429. The set of equivariant order-isomorphism classes of finite nonempty lattices of Dushnik-Miller order dimension at most 2 equipped with an order-automorphism."
+    - lean: Mathoverflow485521.CoreRepresents
+      source: "paper/mathoverflow_485521.pdf (Section 3)"
+      note: "Mathoverflow485521.lean:L1435. Predicate asserting that c : PlanarLatticeAutClass is represented by an equivariant order-isomorphism from the eventual image of f onto a member of c."
+    - lean: Mathoverflow485521.PlanarLatCat
+      source: "paper/mathoverflow_485521.pdf (Section 3)"
+      note: "Mathoverflow485521.lean:L1566. Small category PlanarLatCat of finite nonempty lattices of Dushnik-Miller order dimension at most 2 (on standard carriers Fin (rank + 1)), with monotone maps as morphisms."
+    - lean: Mathoverflow485521.IsJoinIrred
+      source: "paper/mathoverflow_485521.pdf (Section 4)"
+      note: "Mathoverflow485521.lean:L1820. Non-bottom join-irreducible element of a lattice L: strictly above some element and indecomposable under binary joins."
+    - lean: Mathoverflow485521.IsMeetIrred
+      source: "paper/mathoverflow_485521.pdf (Section 4)"
+      note: "Mathoverflow485521.lean:L1825. Non-top meet-irreducible element of a lattice L: strictly below some element and indecomposable under binary meets."
+    - lean: Mathoverflow485521.IsFinJoinOf
+      source: "paper/mathoverflow_485521.pdf (Section 4)"
+      note: "Mathoverflow485521.lean:L1830. Finite-join closure predicate: x is either the least element of L or the supremum of a nonempty finite subset of S."
+    - lean: Mathoverflow485521.JoinClosureSub
+      source: "paper/mathoverflow_485521.pdf (Section 4)"
+      note: "Mathoverflow485521.lean:L1834. The join-closure subposet of a subset S inside a lattice L."
+    - lean: Mathoverflow485521.CoverContract
+      source: "paper/mathoverflow_485521.pdf (Section 4)"
+      note: "Mathoverflow485521.lean:L2311. Carrier { z : L // Not (z = y) } of the single-cover contraction L / (x = y)."
+    - lean: Mathoverflow485521.CoverContractLE
+      source: "paper/mathoverflow_485521.pdf (Section 4)"
+      note: "Mathoverflow485521.lean:L2315. Quotient relation u <= v \\/ (u <= y /\\ x <= v) of the cover contraction L / (x = y)."
+    - lean: Mathoverflow485521.coverContractPartialOrder
+      source: "paper/mathoverflow_485521.pdf (Section 4)"
+      note: "Mathoverflow485521.lean:L2319. Canonical partial order on CoverContract y associated with a cover CovBy x y."
+    - lean: Mathoverflow485521.BoolCube3
+      source: "paper/mathoverflow_485521.pdf (Section 4)"
+      note: "Mathoverflow485521.lean:L2801. The three-dimensional Boolean cube [1]^3 = Fin 2 x Fin 2 x Fin 2 of cardinality 8."
+    - lean: Mathoverflow485521.gridSwap
+      source: "paper/mathoverflow_485521.pdf (Section 5)"
+      note: "Mathoverflow485521.lean:L4038. Coordinate-transpose order-automorphism (i, j) |-> (j, i) on a square grid [n] x [n]."
+    - lean: Mathoverflow485521.gridFinEquiv
+      source: "paper/mathoverflow_485521.pdf (Section 5)"
+      note: "Mathoverflow485521.lean:L4387. Canonical bijection from Fin (n + 1) x Fin (m + 1) to Fin (n * m + n + m + 1)."
+    - lean: Mathoverflow485521.delta2ToFinPos
+      source: "paper/mathoverflow_485521.pdf (Section 5)"
+      note: "Mathoverflow485521.lean:L4392. The full forgetful functor from Delta2 to FinPosCat."
+    - lean: Mathoverflow485521.boundedCrown6Coord
+      source: "paper/mathoverflow_485521.pdf (Section 5)"
+      note: "Mathoverflow485521.lean:L4425. Coordinate embedding of the 6-element bounded 2-crown into [2] x [2]: 0 = bot, atoms 1, 2, coatoms 3, 4 above both 1 and 2, and 5 = top."
+    - lean: Mathoverflow485521.boundedCrown6LE
+      source: "paper/mathoverflow_485521.pdf (Section 5)"
+      note: "Mathoverflow485521.lean:L4437. Explicit relation of the 6-element bounded planar 2-crown on Fin 6."
+    - lean: Mathoverflow485521.boundedCrown6Order
+      source: "paper/mathoverflow_485521.pdf (Section 5)"
+      note: "Mathoverflow485521.lean:L4441. Canonical partial order on Fin 6 realizing the 6-element bounded 2-crown."
+    - lean: Mathoverflow485521.DiamondLattice
+      source: "paper/mathoverflow_485521.pdf (Section 5)"
+      note: "Mathoverflow485521.lean:L4731. Height-2 modular diamond lattice M_k with bot, k pairwise incomparable atoms, and top (of cardinality k + 2, reducing to the 2-chain at k = 0 and 3-chain at k = 1)."
+    - lean: Mathoverflow485521.diamondLE
+      source: "paper/mathoverflow_485521.pdf (Section 5)"
+      note: "Mathoverflow485521.lean:L4738. Partial-order relation on the diamond lattice DiamondLattice k."
+    - lean: Mathoverflow485521.diamondSup
+      source: "paper/mathoverflow_485521.pdf (Section 5)"
+      note: "Mathoverflow485521.lean:L4747. Explicit join operation on DiamondLattice k."
+    - lean: Mathoverflow485521.diamondInf
+      source: "paper/mathoverflow_485521.pdf (Section 5)"
+      note: "Mathoverflow485521.lean:L4755. Explicit meet operation on DiamondLattice k."
+    - lean: Mathoverflow485521.HasDiamondCore
+      source: "paper/mathoverflow_485521.pdf (Section 5)"
+      note: "Mathoverflow485521.lean:L4859. Predicate asserting that a trace class in CatTrace Delta2 has underlying eventual-image lattice order-isomorphic to DiamondLattice k."
+    - lean: Mathoverflow485521.planarPeriodBound
+      source: "paper/mathoverflow_485521.pdf (Section 5)"
+      note: "Mathoverflow485521.lean:L5283. The planar period threshold Phi(k) = sum_{p in k.primeFactors} (p ^ (v_p k) - 1), equal to 0 at k = 1 and to sum_i (p_i ^ a_i - 1) for k = prod_i p_i ^ a_i."
+    - lean: Mathoverflow485521.IsRealizableGridPeriod
+      source: "paper/mathoverflow_485521.pdf (Section 5)"
+      note: "Mathoverflow485521.lean:L5288. Predicate asserting that k occurs as the order of the restricted eventual-core automorphism of some monotone endomorphism of the grid [n] x [m]."
+    - lean: Mathoverflow485521.gridDualFunctor
+      source: "paper/mathoverflow_485521.pdf (Section 6)"
+      note: "Mathoverflow485521.lean:L6315. The double-reversal functor on Delta2, conjugating every grid morphism by componentwise order reversal (i, j) |-> (i.rev, j.rev)."
+    - lean: Mathoverflow485521.traceDual
+      source: "paper/mathoverflow_485521.pdf (Section 6)"
+      note: "Mathoverflow485521.lean:L6336. Order-duality involution on CatTrace Delta2, induced by gridDualFunctor."
+    - lean: Mathoverflow485521.HasCoreCard
+      source: "paper/mathoverflow_485521.pdf (Section 6)"
+      note: "Mathoverflow485521.lean:L6341. Predicate asserting that the eventual-image core of z : CatTrace Delta2 has cardinality N."
+    - lean: Mathoverflow485521.HasCorePeriod
+      source: "paper/mathoverflow_485521.pdf (Section 6)"
+      note: "Mathoverflow485521.lean:L6348. Predicate asserting that the restricted eventual-core automorphism of z : CatTrace Delta2 has finite group order k."
+    - lean: Mathoverflow485521.HasTrivialCoreAut
+      source: "paper/mathoverflow_485521.pdf (Section 6)"
+      note: "Mathoverflow485521.lean:L6358. Predicate asserting that the restricted eventual-core automorphism of z : CatTrace Delta2 is the identity (so z corresponds to an unmarked finite nonempty planar lattice)."
+    - lean: Mathoverflow485521.gridCoalesce
+      source: "paper/mathoverflow_485521.pdf (Section 6)"
+      note: "Mathoverflow485521.lean:L6895. Block-diagonal coalesced vertical sum of two grid endomorphisms f_1 on [n_1] x [m_1] and f_2 on [n_2] x [m_2], acting on [n_1 + n_2] x [m_1 + m_2] by placing f_2 on the upper box [n_1, n_1 + n_2] x [m_1, m_1 + m_2] and clamping its complement onto [0, n_1] x [0, m_1] before applying f_1."
+    - lean: Mathoverflow485521.IsMonoidAtom
+      source: "paper/mathoverflow_485521.pdf (Section 6)"
+      note: "Mathoverflow485521.lean:L6946. Monoid irreducibility: a non-identity element with no nontrivial binary factorization."
+    - lean: Mathoverflow485521.IsVerticallyIndecompPoset
+      source: "paper/mathoverflow_485521.pdf (Section 6)"
+      note: "Mathoverflow485521.lean:L6951. Vertical indecomposability of a finite poset: cardinality at least 2 and no interior cut-point (every element comparable to all of K is either minimum or maximum)."
+    - lean: Mathoverflow485521.traceCardCount
+      source: "paper/mathoverflow_485521.pdf (Section 6)"
+      note: "Mathoverflow485521.lean:L8033. Number of trace classes in CatTrace Delta2 of core cardinality N, and number of unmarked finite nonempty planar lattice isomorphism classes of cardinality N."
+    - lean: Mathoverflow485521.planarLatCardCount
+      source: "paper/mathoverflow_485521.pdf (Section 6)"
+      note: "Mathoverflow485521.lean:L8038. Number of unmarked finite nonempty planar lattice classes (identity-automorphism trace classes in CatTrace Delta2) of core cardinality N."
+    - lean: Mathoverflow485521.indecompTraceCount
+      source: "paper/mathoverflow_485521.pdf (Section 6)"
+      note: "Mathoverflow485521.lean:L8043. Number of vertically indecomposable trace classes in CatTrace Delta2 of reduced size m (core cardinality m + 1)."
+    - lean: Mathoverflow485521.indecompLatCount
+      source: "paper/mathoverflow_485521.pdf (Section 6)"
+      note: "Mathoverflow485521.lean:L8051. Number of vertically indecomposable unmarked finite planar lattice classes of reduced size m (core cardinality m + 1)."
+    - lean: Mathoverflow485521.gridTraceImageCard
+      source: "paper/mathoverflow_485521.pdf (Section 6)"
+      note: "Mathoverflow485521.lean:L8058. Cardinality of the trace image tr_{Delta2}(End([n] x [m])) inside CatTrace Delta2."
+  statements:
+    - lean: Mathoverflow485521.catTrace_cowedge_equiv
+      source: "paper/mathoverflow_485521.pdf (Theorem 2.1; Section 2)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow485521.lean:L464. Universal coend characterization and 2-functoriality of the categorical trace CatTrace."
+    - lean: Mathoverflow485521.catTrace_equivalence_and_karoubi
+      source: "paper/mathoverflow_485521.pdf (Theorem 2.2; Section 2)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow485521.lean:L503. Equivalence invariance and Karoubi idempotent-completion invariance of CatTrace."
+    - lean: Mathoverflow485521.centers_trivial_and_delta2_equiv
+      source: "paper/mathoverflow_485521.pdf (Theorem 2.3; Section 2)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow485521.lean:L523. Triviality of the centers of SimplexCat, Delta2, and Delta2Prime, equivalence of Delta2 with Delta2Prime (inducing a bijection Tr(Delta2) -> Tr(Delta2Prime)), full faithfulness of SimplexCat -> Delta2Prime, and failure of fullness of SimplexCat x SimplexCat -> Delta2."
+    - lean: Mathoverflow485521.eventualCore_idempotent_and_trace_invariant
+      source: "paper/mathoverflow_485521.pdf (Theorem 2.4; Section 2)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow485521.lean:L791. Stabilization, unique idempotent positive power, restricted order-automorphism, and cyclic trace invariance of the eventual image EventualCore f on finite nonempty posets."
+    - lean: Mathoverflow485521.finPosCat_trace_equiv
+      source: "paper/mathoverflow_485521.pdf (Theorem 2.5; Section 2)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow485521.lean:L997. Exact trace classification for the category FinPosCat of all finite nonempty posets."
+    - lean: Mathoverflow485521.simplexCat_trace_equiv_pnat
+      source: "paper/mathoverflow_485521.pdf (Theorem 2.6; Section 2)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow485521.lean:L1175. Exact trace classification for the ordinary simplex category SimplexCat via positive fixed-point cardinality onto PNat, together with failure of transitivity of one-step primary conjugacy inside End([2])."
+    - lean: Mathoverflow485521.grid_orderDimLeTwo_and_retract_lattice
+      source: "paper/mathoverflow_485521.pdf (Theorem 3.1; Section 3)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow485521.lean:L1302. Every grid [n] x [m] and every Delta2PrimeCarrier has Dushnik-Miller order dimension at most 2; every eventual image in Delta2 or Delta2Prime is a finite nonempty lattice of order dimension at most 2; and such a retract need not be a sublattice of [n] x [m] (witnessed by the 5-element diamond M_3 inside [2] x [2])."
+    - lean: Mathoverflow485521.banaschewski_retraction_and_grid_realization
+      source: "paper/mathoverflow_485521.pdf (Theorem 3.2; Section 3)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow485521.lean:L1525. Banaschewski lattice retraction theorem and exact characterization of finite nonempty grid retracts (and realized eventual cores in Delta2) as finite nonempty lattices of Dushnik-Miller order dimension at most 2."
+    - lean: Mathoverflow485521.karoubi_delta2_equiv_planarLatCat
+      source: "paper/mathoverflow_485521.pdf (Theorem 3.3; Section 3)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow485521.lean:L1710. Equivalence of the Karoubi envelopes Karoubi Delta2 and Karoubi Delta2Prime with the category PlanarLatCat of finite nonempty lattices of Dushnik-Miller order dimension at most 2, together with the induced core-preserving bijections on categorical traces."
+    - lean: Mathoverflow485521.joinClosure_strict_factorization
+      source: "paper/mathoverflow_485521.pdf (Theorem 4.1; Section 4)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow485521.lean:L1956. Pillar A (join-closure factorization): every element of a finite lattice is a finite join of join-irreducibles, and for any monotone f : L -> L the join closure of range f is a finite nonempty lattice (inheriting IsOrderDimLeTwo) through which f factors monotonically, with strictly smaller cardinality if and only if some join-irreducible of L lies outside range f."
+    - lean: Mathoverflow485521.strictMono_joinIrred_automorphism_iff
+      source: "paper/mathoverflow_485521.pdf (Theorem 4.2; Section 4)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow485521.lean:L2284. Pillar B (dimension-free strictly monotone join-irreducible automorphism theorem): for every finite lattice L (of arbitrary order dimension) and every monotone endomorphism f : L -> L, f is bijective (hence an order-automorphism) if and only if f is strictly monotone and its range contains every non-bottom join-irreducible of L; neither hypothesis alone suffices, even on finite lattices of order dimension 2 covering all join- and meet-irreducibles."
+    - lean: Mathoverflow485521.planar_coverContraction_lattice_and_dim
+      source: "paper/mathoverflow_485521.pdf (Theorem 4.3; Section 4)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow485521.lean:L2781. Pillar C (planar cover-contraction theorem): for every finite lattice L of Dushnik-Miller order dimension at most 2 and every covering pair CovBy x y in L, the cover contraction CoverContract y has cardinality |L| - 1, carries a finite lattice structure extending coverContractPartialOrder hxy, still has order dimension at most 2, and factors every monotone endomorphism f : L -> L satisfying f x = f y."
+    - lean: Mathoverflow485521.boolCube3_coverContraction_dichotomy
+      source: "paper/mathoverflow_485521.pdf (Theorem 4.4; Section 4)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow485521.lean:L3232. Sharp dimension-3 dichotomy for Pillar C on the 8-element Boolean cube BoolCube3: BoolCube3 fails IsOrderDimLeTwo, has exactly 12 covering pairs (6 boundary covers with x = bot \\/ y = top and 6 interior covers with x != bot /\\ y != top), and a cover contraction BoolCube3 / (x = y) admits a lattice structure if and only if x = bot \\/ y = top (in which case it is a 7-element lattice of Dushnik-Miller order dimension at most 2)."
+    - lean: Mathoverflow485521.mathoverflow_485521
+      source: "paper/mathoverflow_485521.pdf (Theorem 1.1; Section 4)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow485521.lean:L3662. Complete resolution of MathOverflow 485521: the categorical traces of both Delta2 and Delta2Prime are canonically in bijection with PlanarLatticeAutClass (equivariant order-isomorphism classes of finite nonempty lattices of Dushnik-Miller order dimension at most 2 equipped with an order-automorphism), both canonical trace maps send every endomorphism to the class of its eventual image and restricted automorphism, the inclusion Delta2 -> Delta2Prime induces a compatible bijection on traces, and every endomorphism in Delta2 is trace-equivalent to its composition with its unique idempotent positive power."
+    - lean: Mathoverflow485521.tarski_fixedLattice_and_simplex_split_injection
+      source: "paper/mathoverflow_485521.pdf (Theorem 5.1; Section 5)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow485521.lean:L3886. Tarski fixed-point lattice retraction and split injection Tr(SimplexCat) -> Tr(Delta2): every endomorphism of a finite nonempty planar lattice has a nonempty planar fixed-point lattice; passing to (Fix(f), id) induces an idempotent retraction on CatTrace Delta2 fixing precisely the identity-automorphism classes; and positive fixed-point cardinality defines a non-injective surjection CatTrace Delta2 -> PNat splitting traceFunctor simplexToDelta2 (hence proving injectivity of both SimplexCat -> Delta2 and SimplexCat -> Delta2Prime on traces)."
+    - lean: Mathoverflow485521.grid_aut_card_and_prodSimplex_sym2
+      source: "paper/mathoverflow_485521.pdf (Theorem 5.2; Section 5)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow485521.lean:L4241. Exact grid automorphism groups (including the degenerate singleton guard at (0, 0)), unordered-pair classification of grid isomorphisms, and exact symmetric-square factorization of traceFunctor prodSimplexToDelta2 : CatTrace (SimplexCat x SimplexCat) -> CatTrace Delta2."
+    - lean: Mathoverflow485521.delta2_to_finPos_trace_injective_and_obstructions
+      source: "paper/mathoverflow_485521.pdf (Theorem 5.3; Section 5)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow485521.lean:L4494. Injectivity and exact image of traceFunctor delta2ToFinPos : CatTrace Delta2 -> CatTrace FinPosCat, together with the two sharp independent non-surjectivity obstructions: the 6-element bounded planar 2-crown boundedCrown6Order (minimum cardinality among all bounded non-lattice posets) and the 8-element three-dimensional Boolean cube BoolCube3."
+    - lean: Mathoverflow485521.diamond_cayley_and_partition_fiber
+      source: "paper/mathoverflow_485521.pdf (Theorem 5.4; Section 5)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow485521.lean:L5123. Modular diamond family DiamondLattice k, symmetric-group automorphism isomorphism, Cayley embedding of every finite group into Aut(DiamondLattice |G|) (hence realization in CatTrace Delta2), and exact integer-partition classification Nat.Partition k of the CatTrace Delta2 fiber over DiamondLattice k for every k : Nat."
+    - lean: Mathoverflow485521.grid_trace_period_spectrum_iff
+      source: "paper/mathoverflow_485521.pdf (Theorem 5.5; Section 5)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow485521.lean:L6274. Sharp Landau-planar period spectrum theorem on every finite grid [n] x [m]: a positive integer k occurs as the order of the eventual-core automorphism of an endomorphism in End_{Delta2}([n] x [m]) if and only if planarPeriodBound k <= min n m, together with the exact non-monotone period spectra {1, 2, 3, 4, 6} on [3] x [3] and {1, 2, 3, 4, 5, 6, 10, 12} on [5] x [5]."
+    - lean: Mathoverflow485521.trace_duality_involution_and_threshold
+      source: "paper/mathoverflow_485521.pdf (Theorem 6.1; Section 6)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow485521.lean:L6647. Order-duality involution on CatTrace Delta2 and its sharp self-duality threshold at core cardinality 5: traceDual is an involution reversing eventual-image cores and preserving core cardinality, core period, and fixed-point cardinality; every trace class of core cardinality at most 4 is fixed by traceDual; and at core cardinality 5 there exist non-self-dual classes of both period 1 and period 2."
+    - lean: Mathoverflow485521.coalescedSum_free_noncomm_monoid
+      source: "paper/mathoverflow_485521.pdf (Theorem 6.2; Section 6)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow485521.lean:L7929. Free noncommutative monoid structure on CatTrace Delta2 under coalesced vertical sum: CatTrace Delta2 carries a noncommutative monoid structure with unit [([0] x [0], id)] realized on boundary-preserving grid endomorphisms by gridCoalesce, satisfying reduced-size additivity on core and fixed-point cardinalities, least-common-multiple composition of core periods, order-duality anti-automorphism, equivalence of monoid irreducibility with vertical indecomposability of the eventual-image lattice (independent of the automorphism), and canonical multiplicative isomorphism with FreeMonoid { u : CatTrace Delta2 // IsMonoidAtom u }."
+    - lean: Mathoverflow485521.freeMonoid_convolution_and_lowCard_counts
+      source: "paper/mathoverflow_485521.pdf (Theorem 6.3; Section 6)"
+      kind: theorem
+      status: proved
+      note: "Mathoverflow485521.lean:L8899. Universal free-monoid convolution recurrences and exact low-cardinality and small-grid trace enumerations for CatTrace Delta2: for every m >= 1, traceCardCount (m + 1) and planarLatCardCount (m + 1) satisfy the free-monoid convolution recurrences against indecompTraceCount and indecompLatCount; for reduced sizes m = 1, 2, 3, 4, indecompLatCount m = 1, 0, 1, 2 and indecompTraceCount m = 1, 0, 2, 4, yielding global counts planarLatCardCount N = 1, 1, 1, 2, 5 and traceCardCount N = 1, 1, 1, 3, 9 for N = 1, 2, 3, 4, 5; and on small grids, gridTraceImageCard n 0 = n + 1 for all n, gridTraceImageCard 1 1 = 5, and gridTraceImageCard 2 1 = 12."

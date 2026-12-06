@@ -1,0 +1,34 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow485521.catTrace_cowedge_equiv",
+    "Mathoverflow485521.catTrace_equivalence_and_karoubi",
+    "Mathoverflow485521.centers_trivial_and_delta2_equiv",
+    "Mathoverflow485521.eventualCore_idempotent_and_trace_invariant",
+    "Mathoverflow485521.finPosCat_trace_equiv",
+    "Mathoverflow485521.simplexCat_trace_equiv_pnat",
+    "Mathoverflow485521.grid_orderDimLeTwo_and_retract_lattice",
+    "Mathoverflow485521.banaschewski_retraction_and_grid_realization",
+    "Mathoverflow485521.karoubi_delta2_equiv_planarLatCat",
+    "Mathoverflow485521.joinClosure_strict_factorization",
+    "Mathoverflow485521.strictMono_joinIrred_automorphism_iff",
+    "Mathoverflow485521.planar_coverContraction_lattice_and_dim",
+    "Mathoverflow485521.boolCube3_coverContraction_dichotomy",
+    "Mathoverflow485521.mathoverflow_485521",
+    "Mathoverflow485521.tarski_fixedLattice_and_simplex_split_injection",
+    "Mathoverflow485521.grid_aut_card_and_prodSimplex_sym2",
+    "Mathoverflow485521.delta2_to_finPos_trace_injective_and_obstructions",
+    "Mathoverflow485521.diamond_cayley_and_partition_fiber",
+    "Mathoverflow485521.grid_trace_period_spectrum_iff",
+    "Mathoverflow485521.trace_duality_involution_and_threshold",
+    "Mathoverflow485521.coalescedSum_free_noncomm_monoid",
+    "Mathoverflow485521.freeMonoid_convolution_and_lowCard_counts"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
